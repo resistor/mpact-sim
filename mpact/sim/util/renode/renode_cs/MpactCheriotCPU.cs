@@ -73,6 +73,8 @@ public class MpactCheriotCPU : MpactBaseCPU, ICluster<MpactCheriotCPU>,
     public override void SetMpactConfig(List<string> config_names,
                                         List<string> config_values) {
         base.SetMpactConfig(config_names, config_values);
+        config_names.Add("revocationMemoryBase");
+        config_values.Add("0x" + revocationMemBase.ToString("X"));
         if (inst_profile) {
             config_names.Add("instProfile");
             config_values.Add("0x1");
